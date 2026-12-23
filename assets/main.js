@@ -33,6 +33,8 @@
   });
   var slot = document.getElementById("vsl");
   slot.textContent = "";
+  // Reserva a altura do vídeo (proporção do código da VTurb) para a página não pular ao carregar.
+  player.innerHTML = '<div class="vturb-player-placeholder" style="position:relative;width:100%;padding:166.6667% 0 0;z-index:0;background-color:black"></div>';
   slot.appendChild(player);
 
   var s = document.createElement("script");
@@ -48,10 +50,9 @@
     var el = document.querySelector(".esconder");
     if (el.style.display && el.style.display !== "none") return abrir(true);
     // Plano B: acompanhar o tempo do vídeo.
-    var v = player.querySelector("video") || (player.shadowRoot && player.shadowRoot.querySelector("video"));
-    if (v && !v.muted && v.currentTime >= cfg.segundoDoPreco) return abrir(true);
+    if (pronto && !player.inSmartAutoPlay && player.currentTime >= cfg.segundoDoPreco) return abrir(true);
     // Segurança: se o player não carregar em 20 s, abre para não travar a compra.
-    if (!pronto && !v && Date.now() - inicio > 20000) abrir(false);
+    if (!pronto && Date.now() - inicio > 20000) abrir(false);
   }, 500);
 })();
 

@@ -148,7 +148,7 @@
     Object.keys(dados).forEach(function (k) { u.searchParams.set(k, dados[k]); });
     a.href = u.toString();
     a.addEventListener("click", function () {
-      if (window.fbq) fbq("track", "InitiateCheckout", { value: 290, currency: "BRL" });
+      if (window.fbq) fbq("track", "InitiateCheckout", { value: 192.45, currency: "BRL" });
     });
   });
 })();

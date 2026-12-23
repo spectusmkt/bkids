@@ -70,62 +70,20 @@
     });
   }, { rootMargin: "200px 0px" });
   document.querySelectorAll("video[data-src]").forEach(function (v) { v.muted = true; io.observe(v); });
-
-  document.querySelectorAll("[data-youtube]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube.com/embed/" + b.dataset.youtube + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&color=white";
-      f.title = "Ballet Kids — apresentação";
-      f.className = "h-full w-full";
-      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      f.allowFullscreen = true;
-      b.replaceWith(f);
-    });
-  });
 })();
 
-// ===== Depoimentos: rolagem automática e contínua, pausa ao interagir =====
+// ===== Botão fixo no celular: só quando nenhum outro botão de compra está na tela =====
 (function () {
-  var jan = document.getElementById("depo");
-  var lista = jan.firstElementChild.firstElementChild;
-  var copia = lista.cloneNode(true);
-  copia.setAttribute("aria-hidden", "true");
-  lista.after(copia);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var VOLTA = 35.5 / 1.3; // segundos por volta, igual à página original
-  var pos = 0, antes = 0, livreEm = 0, mouse = false, toque = false, foco = false, visivel = false, raf = 0;
-  function pausa() { livreEm = performance.now() + 2500; }
-  function passo(t) {
-    var dt = antes ? Math.min((t - antes) / 1000, 0.1) : 0, h = lista.offsetHeight;
-    antes = t;
-    if (!mouse && !toque && !foco && t > livreEm && h) {
-      pos = (pos + (h / VOLTA) * dt) % h;
-      jan.scrollTop = pos;
-    }
-    raf = requestAnimationFrame(passo);
-  }
-  jan.addEventListener("scroll", function () {
-    var h = lista.offsetHeight;
-    if (h && jan.scrollTop >= h) jan.scrollTop -= h;
-    else if (h && jan.scrollTop <= 0 && performance.now() < livreEm) jan.scrollTop += h;
-    if (mouse || toque || foco || performance.now() < livreEm) pos = jan.scrollTop;
-  }, { passive: true });
-  jan.addEventListener("wheel", pausa, { passive: true });
-  jan.addEventListener("keydown", pausa);
-  jan.addEventListener("touchstart", function () { toque = true; }, { passive: true });
-  ["touchend", "touchcancel"].forEach(function (n) {
-    jan.addEventListener(n, function () { toque = false; pausa(); }, { passive: true });
+  var barra = document.getElementById("barra");
+  var principal = document.querySelector(".vsl-cta");
+  var botoes = document.querySelectorAll("main .btn-compra");
+  var naTela = new Set();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { naTela[e.isIntersecting ? "add" : "delete"](e.target); });
+    var r = principal.getBoundingClientRect();
+    barra.classList.toggle("on", !naTela.size && r.height > 0 && r.bottom < 0);
   });
-  jan.addEventListener("mouseenter", function () { mouse = true; });
-  jan.addEventListener("mouseleave", function () { mouse = false; pausa(); });
-  jan.addEventListener("focus", function () { foco = true; });
-  jan.addEventListener("blur", function () { foco = false; pausa(); });
-  new IntersectionObserver(function (es) {
-    visivel = es[es.length - 1].isIntersecting;
-    cancelAnimationFrame(raf);
-    if (visivel) { antes = 0; raf = requestAnimationFrame(passo); }
-  }).observe(jan);
+  botoes.forEach(function (b) { io.observe(b); });
 })();
 
 // ===== Checkout: repassa as UTMs para a Hotmart e marca InitiateCheckout =====

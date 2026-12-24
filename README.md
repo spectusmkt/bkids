@@ -16,3 +16,7 @@ Sem esses dois valores a página fica aberta, com um espaço reservado no lugar 
 - `?abrir=1` no fim do endereço mostra a página inteira sem esperar o vídeo.
 - Pixel e Clarity não disparam em `localhost`.
 - As UTMs da URL vão para o link do checkout da Hotmart.
+
+## Versão aberta
+
+`/aberta/` é a mesma página com tudo visível desde o início (sem esperar o pitch). Usa os mesmos arquivos de `assets/`, mas o texto fica em `aberta/index.html`: mudou texto, preço ou link em `index.html`, mude lá também.

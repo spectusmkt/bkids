@@ -17,6 +17,10 @@ Sem esses dois valores a página fica aberta, com um espaço reservado no lugar 
 - Pixel e Clarity não disparam em `localhost`.
 - As UTMs da URL vão para o link do checkout da Hotmart.
 
-## Versão aberta
+## Duas versões
 
-`/aberta/` é a mesma página com tudo visível desde o início (sem esperar o pitch). Usa os mesmos arquivos de `assets/`, mas o texto fica em `aberta/index.html`: mudou texto, preço ou link em `index.html`, mude lá também.
+- `/` (`index.html`): aberta, com tudo visível desde o início.
+- `/vsl/` (`vsl/index.html`): fechada até o pitch (`segundoDoPreco` em `assets/config.js`).
+- `/aberta/`: endereço antigo, só redireciona para `/`.
+
+As duas usam os mesmos arquivos de `assets/`, mas o texto é separado: mudou texto, preço ou link em uma, mude na outra.
